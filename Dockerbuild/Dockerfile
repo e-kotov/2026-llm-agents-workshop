@@ -3,7 +3,7 @@ FROM ghcr.io/rocker-org/binder:latest
 # Set environment variables for non-interactive installation
 ENV DEBIAN_FRONTEND=noninteractive
 ENV NCPUS=-1
-ENV RENV_CONFIG_REPOS_OVERRIDE="https://p3m.dev/cran/__linux__/noble/latest"
+ENV RENV_CONFIG_REPOS_OVERRIDE="https://p3m.dev/cran/__linux__/resolute/latest"
 
 # 1. System prerequisites, P3M configuration, and directory setup (Root)
 USER root
@@ -39,7 +39,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libglu1-mesa-dev \
     libgsl-dev \
     libharfbuzz-dev \
-    libhdf4-alt-dev \
+    libhdf4-dev \
     libhdf5-dev \
     libicu-dev \
     libjpeg-dev \
@@ -78,8 +78,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     netcdf-bin \
     nmon \
     openssh-client \
-    p7zip-full \
-    p7zip-rar \
+    7zip \
+    7zip-rar \
     poppler-data \
     protobuf-compiler \
     python3-pip \
@@ -132,7 +132,8 @@ RUN curl -LsSf https://astral.sh/uv/install.sh | UV_INSTALL_DIR=/home/${NB_USER}
     curl -fsSL https://claude.ai/install.sh | CI=1 bash && \
     curl -fsSL https://nca-cli.com/install | bash || echo "NCA CLI not available for this architecture, skipping." && \
     curl --proto '=https' --tlsv1.2 -LsSf https://github.com/eitsupi/arf/releases/latest/download/arf-console-installer.sh | sh && \
-    rm -rf /home/${NB_USER}/.cache/uv
+    rm -rf /home/${NB_USER}/.cache/uv && \
+    chown -R ${NB_USER} /home/${NB_USER}/.local
 
 # 3. Install Rust toolchain for modern R packages
 ENV RUSTUP_HOME=/usr/local/rustup \
@@ -160,14 +161,13 @@ RUN mkdir -p /home/${NB_USER}/.config/fish && \
     ln -s $(nvm which 24 | sed 's/\/bin\/node//') $NVM_DIR/versions/node/default && \
     npm install -g opencode-ai @google/gemini-cli @mariozechner/pi-coding-agent @openai/codex codeburn && \
     npm cache clean --force && \
-    # Install aider
-    python3 -m pip install --user aider-install && \
-    aider-install --yes && \
+    # Install aider (it does not support Python 3.13 or newer)
+    uv tool install aider-chat --python 3.12 && \
     # Install Antigravity CLI
     curl -fsSL https://antigravity.google/cli/install.sh | bash && \
     # Extension management
-    code-server --extensions-dir ${CODE_EXTENSIONSDIR} --uninstall-extension saoudrizwan.claude-dev || true && \
-    code-server --extensions-dir ${CODE_EXTENSIONSDIR} --uninstall-extension cline.cline || true && \
+    (code-server --extensions-dir ${CODE_EXTENSIONSDIR} --uninstall-extension saoudrizwan.claude-dev || true) && \
+    (code-server --extensions-dir ${CODE_EXTENSIONSDIR} --uninstall-extension cline.cline || true) && \
     for ext in \
         AbdulkaderSafi.file-explorer \
         sst-dev.opencode \
