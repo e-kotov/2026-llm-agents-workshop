@@ -3,7 +3,7 @@ FROM ghcr.io/rocker-org/binder:latest
 # Set environment variables for non-interactive installation
 ENV DEBIAN_FRONTEND=noninteractive
 ENV NCPUS=-1
-ENV RENV_CONFIG_REPOS_OVERRIDE="https://p3m.dev/cran/__linux__/noble/latest"
+ENV RENV_CONFIG_REPOS_OVERRIDE="https://p3m.dev/cran/__linux__/resolute/latest"
 
 # 1. System prerequisites, P3M configuration, and directory setup (Root)
 USER root
@@ -39,7 +39,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libglu1-mesa-dev \
     libgsl-dev \
     libharfbuzz-dev \
-    libhdf4-alt-dev \
+    libhdf4-dev \
     libhdf5-dev \
     libicu-dev \
     libjpeg-dev \
@@ -78,8 +78,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     netcdf-bin \
     nmon \
     openssh-client \
-    p7zip-full \
-    p7zip-rar \
+    7zip \
+    7zip-rar \
     poppler-data \
     protobuf-compiler \
     python3-pip \
