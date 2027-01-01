@@ -202,8 +202,8 @@ RUN mkdir -p /home/$USERNAME/.config/fish && \
     curl -fsSL https://antigravity.google/cli/install.sh | bash && \
     # Install arf console to user's home directory
     curl --proto '=https' --tlsv1.2 -LsSf https://github.com/eitsupi/arf/releases/latest/download/arf-console-installer.sh | CARGO_HOME=/home/$USERNAME/.cargo sh && \
-    # Install aider
-    uv tool install aider-chat --python python3 && \
+    # Install aider (it does not support Python 3.13 or newer)
+    uv tool install aider-chat --python 3.12 && \
     # Cleanup user caches and unnecessary files
     rm -rf /home/$USERNAME/.cache/uv /home/$USERNAME/.cache/pip /home/$USERNAME/.npm/_cacache $NVM_DIR/.cache $NVM_DIR/src $NVM_DIR/test
 
