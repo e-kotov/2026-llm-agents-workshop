@@ -4,7 +4,7 @@ FROM rocker/r-ver:latest
 ENV DEBIAN_FRONTEND=noninteractive
 ENV NCPUS=-1
 ENV PIP_BREAK_SYSTEM_PACKAGES=1
-ENV RENV_CONFIG_REPOS_OVERRIDE="https://p3m.dev/cran/__linux__/noble/latest"
+ENV RENV_CONFIG_REPOS_OVERRIDE="https://p3m.dev/cran/__linux__/resolute/latest"
 
 
 # 1. Create a non-root user (vscode) early and install essential tools including sudo
@@ -31,8 +31,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ncdu \
     nmon \
     openssh-client \
-    p7zip-full \
-    p7zip-rar \
+    7zip \
+    7zip-rar \
     screen \
     sudo \
     time \
@@ -69,7 +69,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libglu1-mesa-dev \
     libgsl-dev \
     libharfbuzz-dev \
-    libhdf4-alt-dev \
+    libhdf4-dev \
     libhdf5-dev \
     libicu-dev \
     libjpeg-dev \
@@ -202,8 +202,8 @@ RUN mkdir -p /home/$USERNAME/.config/fish && \
     curl -fsSL https://antigravity.google/cli/install.sh | bash && \
     # Install arf console to user's home directory
     curl --proto '=https' --tlsv1.2 -LsSf https://github.com/eitsupi/arf/releases/latest/download/arf-console-installer.sh | CARGO_HOME=/home/$USERNAME/.cargo sh && \
-    # Install aider
-    uv tool install aider-chat --python python3 && \
+    # Install aider (it does not support Python 3.13 or newer)
+    uv tool install aider-chat --python 3.12 && \
     # Cleanup user caches and unnecessary files
     rm -rf /home/$USERNAME/.cache/uv /home/$USERNAME/.cache/pip /home/$USERNAME/.npm/_cacache $NVM_DIR/.cache $NVM_DIR/src $NVM_DIR/test
 
